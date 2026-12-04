@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<title>Helm | AI marketing and finance agent for small businesses</title>
+<meta name="description" content="Helm connects to your apps, runs your marketing, tracks sales and cash, and answers questions about your business in plain words. Plans from $100 a month.">
+<link rel="canonical" href="https://usehelm.ai/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Helm">
+<meta property="og:title" content="Helm: one AI agent at the helm of your business">
+<meta property="og:description" content="Connect your apps, let Helm run your marketing and keep your numbers straight, and ask it anything about your business.">
+<meta property="og:url" content="https://usehelm.ai/">
+<meta property="og:image" content="https://usehelm.ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Helm logo and headline beside a diagram of Helm connected to Instagram, Gmail, Stripe, QuickBooks and other apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Helm: one AI agent at the helm of your business">
+<meta name="twitter:description" content="Connect your apps, let Helm run your marketing and keep your numbers straight, and ask it anything about your business.">
+<meta name="twitter:image" content="https://usehelm.ai/og-image.png">
+<meta name="twitter:image:alt" content="Helm logo and headline beside a diagram of Helm connected to your business apps">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Helm","url":"https://usehelm.ai/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"An AI agent that runs small-business marketing, tracks sales and finances, and answers questions about the business.","offers":[{"@type":"Offer","name":"Core","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"Core + Voice","price":"250","priceCurrency":"USD"},{"@type":"Offer","name":"Complete","price":"450","priceCurrency":"USD"}],"publisher":{"@type":"Organization","name":"Helm","url":"https://usehelm.ai/","email":"hello@usehelm.ai","logo":"https://usehelm.ai/icon-512.png"}}</script>
+<script src="site.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a confident product launch page for small-business owners: calm, exact, premium
+   IDEA   a ship's helm console: one agent at the centre, every connected app a station it steers toward
+   PICTURE a large instrument drawing: the Helm core with a heading pointer that swings to whichever app it is working in, apps on an orbit, solid when connected
+   COLOUR white ground, black ink, concrete planes, safety yellow only for the pointer and the main action; night #1a1a19
+   TYPE   Hanken Grotesk throughout, weight contrast instead of a second face
+   LAYOUT laptop: headline left, lede and actions right, console full width beneath; phone: headline, console, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ec);--mute:light-dark(#55554f,#a9a9a1);--plane:light-dark(#d8d8d4,#2a2a27);--soft:light-dark(#efefec,#222220);--line:light-dark(#c2c2bc,#3c3c38);--y:#ffe600;--yi:#111111;--low:light-dark(#b8430d,#ff8a5c);--deep:light-dark(#111111,#0d0d0c);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,108px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--mute);font-size:18px;max-width:60ch;margin-top:16px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:var(--yi);padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{left:16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid transparent;font:600 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--y);color:var(--yi);border-color:var(--yi)}
+.btn.y:hover{background:#fff176}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ink:hover{opacity:.86}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--soft)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px;border-radius:10px}
+.ico{width:20px;height:20px;flex:none}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.nav>.brand{margin-right:auto}
+.brand svg{width:28px;height:28px}
+.nav{flex-wrap:wrap}
+.nav .links{display:flex;gap:2px;margin-right:auto}
+.nav .links a{padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:var(--mute);white-space:nowrap}
+.nav .links a:hover{color:var(--ink);background:var(--soft)}
+.nav .links a[aria-current=true]{color:var(--ink);background:var(--soft)}
+.nav .login{padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.nav .login:hover{background:var(--soft)}
+.menu{display:none;width:44px;height:44px;place-items:center;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.menu svg{width:22px;height:22px}
+.menu .x{display:none}
+.nav.open .menu .x{display:block}.nav.open .menu .b{display:none}
+
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(420px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.si{display:grid;gap:6px;padding:24px}
+.si h3{font-size:24px;margin-bottom:8px}
+.si label{font-size:14px;font-weight:600;margin-top:6px}
+.si input{min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",sans-serif}
+.si input:focus{border-color:var(--ink);outline:none}
+
+.si .row2{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin-top:10px}
+.si .row2 input{min-height:0;width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.si select{min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",sans-serif}
+.si [aria-invalid=true]{border-color:var(--low)}
+.err{color:var(--low);font-size:14px;font-weight:600;min-height:0}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.si .lead{color:var(--mute);margin-bottom:6px}
+.ok-box{padding:16px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+input::placeholder{color:var(--mute);opacity:1}
+.tlink{font-weight:600;text-underline-offset:4px;align-self:center;padding:12px 6px}
+.legal a{color:var(--mute)}
+.linkbtn{background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:block}
+.linkbtn:hover{text-decoration:underline}
+
+/* hero */
+.hero{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"t c" "p p";gap:28px 56px;align-items:end;max-width:1240px;margin:0 auto}
+.hero h1{grid-area:t;font-size:clamp(38px,5.4vw,68px);max-width:13ch}
+.hc{grid-area:c}
+.hc p{color:var(--mute);font-size:18px;max-width:42ch}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stage{grid-area:p;background:var(--plane);border-radius:22px;padding:clamp(10px,2vw,20px)}
+.hfig{position:relative;min-height:clamp(300px,46svh,470px)}
+.hfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hfig text{font:600 14px "Hanken Grotesk",sans-serif}
+.orbit{fill:none;stroke:var(--ink);stroke-opacity:.25;stroke-dasharray:2 6}
+.spoke{stroke:var(--ink);stroke-width:1.5}
+.spoke.off{stroke-opacity:.3;stroke-dasharray:4 6}
+.nd rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.nd text{fill:var(--ink)}
+.nd.off rect{fill:var(--plane);stroke-dasharray:4 4;stroke-opacity:.55}
+.nd.off text{fill:var(--mute);font-weight:500}
+.nd .act{fill:var(--y);stroke:var(--yi);stroke-width:1.5}
+.tick{stroke:var(--ink);stroke-opacity:.45}
+.core{fill:var(--ink)}
+.core-t{fill:var(--bg);font-size:20px!important;font-weight:700!important}
+.ptr{fill:var(--y);stroke:var(--yi);stroke-width:1.5;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.tok{fill:var(--y);stroke:var(--yi);stroke-width:1.5}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px 6px 2px;font-size:15px}
+.cap b{font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--bg)}
+.legend i.d{border-style:dashed;opacity:.6;background:none}
+.legend i.a{width:10px;border-radius:50%;background:var(--y);border-color:var(--yi)}
+
+/* what it does */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:48px}
+.cell{padding:28px;border-radius:var(--r);background:var(--soft);border:1px solid var(--line)}
+.cell .hx{width:44px;height:44px;margin-bottom:18px;color:var(--ink)}
+.cell p{color:var(--mute);margin-top:10px}
+.cell ul,.plan ul{list-style:none;padding:0;display:grid;gap:8px}
+.cell ul{margin:16px 0 0}
+.cell li,.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.cell li svg,.plan li svg{width:18px;height:18px;margin-top:2px;flex:none}
+
+/* steps */
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;position:relative}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 18px);opacity:.4}
+.stop{position:relative;padding:0 20px 0 0}
+.stop .dot{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg);margin-bottom:20px;font-weight:700;font-size:20px}
+.stop p{color:var(--mute);margin-top:10px;max-width:34ch}
+
+/* ask helm */
+.ask{background:var(--soft);border-block:1px solid var(--line)}
+.askg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:40px;align-items:start}
+.panel{border-radius:20px;background:var(--bg);border:1px solid var(--line);padding:clamp(16px,2vw,24px)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph span{font-size:14px;color:var(--mute)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.app b{display:block;font-weight:600;line-height:1.3}
+.app small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.seg button{min-width:48px;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[data-l=act][aria-pressed=true]{background:var(--y);color:var(--yi)}
+.perm{font-size:14px;color:var(--mute);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat .ph{padding:16px 20px 12px;margin:0;border-bottom:1px solid var(--line)}
+.msgs{height:clamp(380px,56svh,540px);overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.msg{display:flex;flex-direction:column;max-width:88%}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:12px 15px;border-radius:16px;background:var(--soft);border:1px solid var(--line);font-size:15px;line-height:1.5}
+.me .bub{background:var(--ink);color:var(--bg);border-color:var(--ink);border-bottom-right-radius:4px}
+.bot .bub{border-bottom-left-radius:4px}
+.bub ul{margin:8px 0 0;padding-left:18px}
+.bub li{margin:2px 0}
+.src{font-size:13px;color:var(--mute);margin-top:5px}
+.dr{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.dr small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.mini th,.mini td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mini th:first-child,.mini td:first-child{text-align:left;white-space:normal}
+.mini th{font-weight:600;color:var(--mute)}
+.typing .bub{display:flex;gap:5px;padding:16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{to{opacity:.2}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 4px;scrollbar-width:thin}
+.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer;white-space:nowrap}
+.chips button:hover{border-color:var(--ink)}
+.composer{display:flex;gap:8px;padding:12px 20px 18px}
+.composer input{flex:1;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Hanken Grotesk",sans-serif}
+.composer input:focus{border-color:var(--ink);outline:none}
+.demo{font-size:13px;color:var(--mute);padding:0 20px 16px}
+
+/* live data */
+.live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.dash{border-radius:20px;background:var(--soft);border:1px solid var(--line);padding:clamp(16px,2.4vw,28px)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--plane);white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px;margin:18px 0}
+.kpi{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.kpi small{display:block;font-size:13px;color:var(--mute)}
+.kpi strong{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.fig{position:relative;min-height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Hanken Grotesk",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.done{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:15px}
+.done div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.done b{font-variant-numeric:tabular-nums}
+
+/* assessment */
+.assess{background:var(--plane)}
+.assess .lede{color:var(--ink)}
+.quiz{margin-top:40px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
+.areas{display:grid;gap:10px}
+.area{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 45%,transparent);border:1px solid var(--line);font-weight:600}
+.area.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.area span{font-weight:500;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card{border-radius:20px;background:var(--bg);padding:clamp(20px,3vw,36px)}
+.bar{height:8px;border-radius:99px;background:var(--plane);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s ease}
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+fieldset{border:0;margin:22px 0 0;padding:0}
+legend{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;padding:0;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--soft);cursor:pointer;transition:border-color .15s}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .rad{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
+.opt input:checked+.rad{border-color:var(--ink)}
+.opt input:checked+.rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mute);margin-top:12px;min-height:1.4em}
+.res-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.dial{width:148px;height:148px}
+.dial text{font-family:"Hanken Grotesk",sans-serif}
+.res-top h3{font-size:clamp(24px,3vw,32px)}
+.res-top p{color:var(--mute);margin-top:8px}
+.rows{display:grid;gap:12px;margin-top:28px}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.row.low .bar i{background:var(--low)}
+.fixes{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.fixes li{padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.fixes strong{display:block}
+.fixes p{color:var(--mute);margin-top:4px;font-size:15px}
+.fixes small{display:inline-block;margin-top:8px;font-size:13px;font-weight:600}
+.rec{margin-top:24px;padding:18px;border-radius:14px;background:var(--y);color:var(--yi);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.rec p{max-width:46ch}
+.rec .btn{background:#111;color:#fff}
+
+/* pricing */
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-top:28px}
+.toggle button{min-height:40px;padding:0 18px;border-radius:9px;border:0;background:transparent;color:var(--mute);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:32px}
+.plan{display:flex;flex-direction:column;padding:28px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.plan.top{background:var(--deep);color:#f1f1ec;border-color:var(--deep)}
+.plan .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--plane);margin-bottom:14px}
+.plan.top .tag{background:var(--y);color:var(--yi)}
+.plan h3{font-size:24px}
+.plan .for{color:var(--mute);font-size:15px;margin-top:6px;min-height:3em}
+.plan.top .for,.plan.top .bill{color:#b9b9b1}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:20px}
+.price strong{font-size:52px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:15px}
+.bill{font-size:14px;color:var(--mute);margin-top:6px;min-height:1.5em}
+.plan ul{margin:22px 0 26px;padding-top:22px;border-top:1px solid var(--line);flex:1;gap:10px}
+.plan.top ul{border-color:#3c3c38}
+.plan li.inc{font-weight:600}
+.fine{font-size:14px;color:var(--mute);margin-top:20px;max-width:80ch}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font-weight:600;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:20px;max-width:64ch}
+
+/* closing */
+.close{background:var(--deep);color:#f1f1ec}
+.close .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}
+.close h2{font-size:clamp(34px,5vw,62px)}
+.close .lede{color:#b9b9b1;margin-top:0}
+.close .tlink{color:#f1f1ec}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:28px;padding-block:48px}
+.foot h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.foot a{display:block;text-decoration:none;padding:4px 0}
+.foot a:hover{text-decoration:underline}
+.foot p{color:var(--mute);margin-top:12px;max-width:34ch}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding-bottom:32px}
+
+@media(max-width:1080px){
+.nav .links,.nav .login{display:none}
+.menu{display:grid}
+.nav.open .links{display:flex;flex-direction:column;order:9;width:100%;margin:8px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
+.nav.open .links a{font-size:17px;padding:14px 12px}
+.nav.open .login{display:block;order:10;width:100%;font-size:17px;padding:14px 12px}
+}
+@media(max-width:1000px){
+.live,.quiz,.faq,.askg{grid-template-columns:1fr}
+.areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans{grid-template-columns:1fr;max-width:560px}
+.three{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+.hero-in{grid-template-columns:1fr;grid-template-areas:"t" "p" "c";gap:24px}
+.close .wrap{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+.route{grid-template-columns:1fr;gap:28px}
+.route::before{left:27px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 10px,transparent 10px 18px)}
+.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;padding:0}
+.stop .dot{grid-row:span 2;margin:0}
+.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+.nav .btn{padding:0 12px}
+.hfig{min-height:330px}
+.res-top{grid-template-columns:1fr;justify-items:start}
+.row{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}
+.done{grid-template-columns:1fr}
+.area{padding:10px 12px;font-size:14px}
+.msg{max-width:96%}
+.msgs,.chips,.composer,.chat .ph{padding-left:14px;padding-right:14px}
+.demo{padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mk" viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-st" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-fi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v9M14.6 9.6c-.5-.8-1.5-1.2-2.6-1.2-1.4 0-2.4.7-2.4 1.8 0 2.6 5.2 1.3 5.2 3.9 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="6.5" fill="currentColor"/><path d="M16 1.5l4 8h-8z" fill="#ffe600" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav" aria-label="Main">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Helm</a>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#what">Features</a><a href="#how">How it works</a><a href="#ask">Ask Helm</a><a href="#live">Reports</a><a href="#assessment">Health check</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="login" href="#signin">Log in</a>
+  <a class="btn y sm" href="#pricing" data-start="">Get started</a>
+  <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</header>
+
+<dialog id="signin" aria-labelledby="si-title">
+  <form method="dialog" class="si" id="siform" novalidate>
+    <h3 id="si-title">Log in to Helm</h3>
+    <label for="si-email">Email</label><input id="si-email" name="email" type="email" autocomplete="email" required aria-describedby="si-email-e"><p class="err" id="si-email-e"></p>
+    <label for="si-pass">Password</label><input id="si-pass" name="password" type="password" autocomplete="current-password" required minlength="8" aria-describedby="si-pass-e"><p class="err" id="si-pass-e"></p>
+    <p class="hint" id="si-msg" role="status"></p>
+    <div class="qnav"><button class="btn ghost" type="button" id="si-close">Cancel</button><button class="btn ink" type="submit">Log in</button></div>
+  </form>
+</dialog>
+
+<dialog id="start" aria-labelledby="st-title">
+  <form class="si" id="stform" novalidate>
+    <h3 id="st-title">Get started with Helm</h3>
+    <p class="lead">Tell us a little about your business. We'll set up your account and book a 20-minute guided setup.</p>
+    <label for="st-name">Your name</label><input id="st-name" name="name" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="st-name-e"><p class="err" id="st-name-e"></p>
+    <label for="st-email">Work email</label><input id="st-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="st-email-e"><p class="err" id="st-email-e"></p>
+    <label for="st-biz">Business name</label><input id="st-biz" name="business" autocomplete="organization" required minlength="2" maxlength="120" aria-describedby="st-biz-e"><p class="err" id="st-biz-e"></p>
+    <label for="st-plan">Plan</label><select id="st-plan" name="plan"><option>Core</option><option>Core + Voice</option><option>Complete</option><option value="Not sure">Not sure yet</option></select>
+    <div class="hp" aria-hidden="true"><label for="st-site">Leave this empty</label><input id="st-site" name="company_website" tabindex="-1" autocomplete="off"></div>
+    <label class="row2" for="st-ok"><input type="checkbox" id="st-ok" name="agree" required aria-describedby="st-ok-e"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>.</span></label><p class="err" id="st-ok-e"></p>
+    <div id="st-ts"></div>
+    <p class="hint" id="st-msg" role="status"></p>
+    <div class="qnav"><button class="btn ghost" type="button" id="st-close">Cancel</button><button class="btn y" type="submit" id="st-send">Get started</button></div>
+  </form>
+</dialog>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-in">
+    <h1 id="hero-title">One AI agent at the helm of your business.</h1>
+    <div class="hc">
+      <p>Helm connects to the apps you already use, runs your marketing every day, keeps your numbers straight and answers any question about your business in plain words.</p>
+      <div class="cta-row">
+        <a class="btn y" href="#pricing" data-start="">Get started</a>
+        <a class="tlink" href="#ask">Try the live demo</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="hfig" id="hfig" role="img" aria-label="Diagram: Helm at the centre, connected to your apps"><svg></svg></div>
+      <div class="cap">
+        <span>Now: <b id="now">Replying to a new 5-star review</b></span>
+        <span class="legend"><span><i></i>Connected</span><span><i class="a"></i>Helm may act</span><span><i class="d"></i>Not connected</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what" aria-labelledby="what-title" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="wrap">
+    <h2 id="what-title">One agent for your marketing, your numbers and your money</h2>
+    <p class="lede">Helm plans, writes and publishes your marketing, then tracks what it brings in. You get the results and the reports without hiring an agency or learning new tools.</p>
+    <div class="three">
+      <article class="cell">
+        <svg class="hx" aria-hidden="true"><use href="#i-mk"/></svg>
+        <h3>Marketing, done for you</h3>
+        <p>Helm learns your business and your voice, then runs your marketing every day.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Social posts written, designed and scheduled</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Email newsletters and follow-ups to past customers</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Google Business Profile kept fresh</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Review requests sent and replies written</li>
+        </ul>
+      </article>
+      <article class="cell">
+        <svg class="hx" aria-hidden="true"><use href="#i-st"/></svg>
+        <h3>Statistics in one place</h3>
+        <p>See what is working without digging through five different apps.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Website visits, leads and calls tracked</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Which channel brought each customer</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Weekly report in plain language</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Alerts when something drops</li>
+        </ul>
+      </article>
+      <article class="cell">
+        <svg class="hx" aria-hidden="true"><use href="#i-fi"/></svg>
+        <h3>Finances you understand</h3>
+        <p>Know where the money comes from, where it goes and what is left.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Income and expenses tracked automatically</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Profit margin by month</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Return on every marketing dollar</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cash-flow warnings before they become problems</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-title" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="how-title">Up and running in a week</h2>
+    <div class="route">
+      <div class="stop"><div class="dot">1</div><h3>Connect your apps</h3><p>Sign in to your social pages, calendar, payments and accounting in a guided 20-minute setup, and choose what Helm may do in each.</p></div>
+      <div class="stop"><div class="dot">2</div><h3>Approve your plan</h3><p>Helm drafts a 30-day marketing plan in your brand voice. Change anything, then approve it.</p></div>
+      <div class="stop"><div class="dot">3</div><h3>Ask, and watch it work</h3><p>Helm publishes, follows up and tracks results. Ask it anything, any time, and get a weekly report every Monday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ask" id="ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <h2 id="ask-title">Ask Helm anything about your business</h2>
+    <p class="lede">Connect your apps, choose what Helm may do in each, then ask in plain words. Helm only sees the apps you connect, and asks before it acts.</p>
+    <div class="askg">
+      <div class="panel">
+        <div class="ph"><h3>Connected apps</h3><span id="count"></span></div>
+        <div id="apps"></div>
+        <p class="perm"><b>Read</b> lets Helm look. <b>Act</b> lets Helm post, send and book, and it shows you each action first. Helm can never move money or delete anything.</p>
+      </div>
+      <div class="panel chat">
+        <div class="ph"><h3>Helm</h3><button class="btn ghost sm" type="button" id="reset">New chat</button></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips" aria-label="Suggested questions"></div>
+        <form class="composer" id="composer">
+          <label for="q" class="skip">Message Helm</label>
+          <input id="q" autocomplete="off" maxlength="300" placeholder="Ask about sales, leads, invoices or your calendar">
+          <button class="btn ink" type="submit" aria-label="Send"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+        <p class="demo">Demo with example data for a sample business, Maple &amp; Co. Cleaning. Nothing you type leaves your browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live" aria-labelledby="live-title">
+  <div class="wrap live">
+    <div>
+      <h2 id="live-title">Your whole business on one screen</h2>
+      <p class="lede">Every Monday Helm shows what it did, what it earned and what needs your attention. No spreadsheets, no guessing.</p>
+      <p class="lede">Questions you ask in the chat use the same numbers, so the report and the answers always agree.</p>
+    </div>
+    <div class="dash" aria-label="Example weekly report">
+      <div class="dash-top"><h3>Weekly report</h3><span class="pill">Example data</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Revenue this week</small><strong>$18,420</strong><em>+7% vs last week</em></div>
+        <div class="kpi"><small>New leads</small><strong>146</strong><em>+23 vs last week</em></div>
+        <div class="kpi"><small>Return on ads</small><strong>4.1x</strong><em>$4.10 per $1 spent</em></div>
+      </div>
+      <div class="fig" id="rev" role="img" aria-label="Weekly revenue over 12 weeks, rising from $12,100 to $18,420"><svg></svg></div>
+      <div class="done">
+        <div><span>Posts published</span><b>14</b></div>
+        <div><span>Review requests sent</span><b>38</b></div>
+        <div><span>Calls answered</span><b>212 of 214</b></div>
+        <div><span>Overdue invoices chased</span><b>6</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band assess" id="assessment" aria-labelledby="as-title">
+  <div class="wrap">
+    <h2 id="as-title">How healthy is your business?</h2>
+    <p class="lede">Answer 20 quick questions across four areas. You'll get a health score, see your weakest areas and learn what to fix first. It takes about four minutes, and nothing you enter leaves your browser.</p>
+    <div class="quiz">
+      <div class="areas" id="areas" aria-label="Areas"></div>
+      <div class="card" id="qcard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing" aria-labelledby="pr-title">
+  <div class="wrap">
+    <h2 id="pr-title">Simple plans, no setup fees</h2>
+    <p class="lede">Every plan includes the full agent, the chat and your live dashboard. Cancel any time.</p>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" id="b-mo" aria-pressed="true">Monthly</button>
+      <button type="button" id="b-yr" aria-pressed="false">Yearly, 2 months free</button>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="fine">Prices in US dollars. Paid ad spend is billed by the ad platforms, not by Helm. Extra call minutes are $0.20 each.</p>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <h2 id="faq-title">Questions</h2>
+      <p class="lede">Can't find your answer? Email hello@usehelm.ai.</p>
+    </div>
+    <div>
+      <details><summary>Do I need any technical skills?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Setup is a guided checklist where you sign in to your accounts and answer a few questions about your business. Helm handles the rest.</p></details>
+      <details><summary>What can Helm see in my connected apps?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Only the apps you connect, at the level you choose. With Read, Helm can look at posts, bookings, payments and invoices to answer your questions. With Act, it can also post, send emails and book appointments, and it shows you each action before it happens unless you turn that off. You can change or remove access for any app at any time.</p></details>
+      <details><summary>Can I approve posts before they go out?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. You can approve every post, approve only the first few until you trust it, or let Helm publish on its own. You can change this at any time.</p></details>
+      <details><summary>How does the AI receptionist work?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Forward your business number to Helm. It answers in a natural voice, answers common questions, books appointments into your calendar and texts you a summary of each call. Urgent calls can be passed straight to you.</p></details>
+      <details><summary>Is my financial data safe?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Helm only reads your financial data. It cannot move money. Your connections are encrypted, and you can disconnect any account with one click.</p></details>
+      <details><summary>Can I switch plans or cancel?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Upgrade, downgrade or cancel from your account. Changes take effect at the start of your next billing period.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band close" aria-labelledby="cl-title">
+  <div class="wrap">
+    <h2 id="cl-title">Let Helm steer the busy work. You run the business.</h2>
+    <div>
+      <p class="lede">Tell us about your business and you can be live within a week. No setup fees, cancel any time.</p>
+      <div class="cta-row">
+        <a class="btn y" href="#pricing" data-start="">Get started</a>
+        <a class="tlink" href="#pricing">See plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:0">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Helm</a><p>The AI agent that runs your marketing and keeps your numbers in view.</p></div>
+      <div><h3>Product</h3><a href="#what">What it does</a><a href="#ask">Ask Helm</a><a href="#pricing">Pricing</a></div>
+      <div><h3>Free tools</h3><a href="#assessment">Business health check</a><a href="#faq">Questions</a></div>
+      <div><h3>Contact</h3><a href="mailto:hello@usehelm.ai">hello@usehelm.ai</a><a href="tel:+15555550142">(555) 555-0142</a></div>
+      <div><h3>Legal</h3><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and conditions</a><a href="privacy.html#cookies">Cookie policy</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></div>
+    </div>
+    <div class="legal"><span>© 2026 Helm. All rights reserved.</span><span>Report figures and chat answers on this page are example data. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chk='<svg aria-hidden="true"><use href="#i-check"/></svg>';
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* top bar */
+const nav=$(".nav"),menu=$("#menu");
+const setMenu=o=>{nav.classList.toggle("open",o);menu.setAttribute("aria-expanded",String(o));menu.setAttribute("aria-label",o?"Close menu":"Open menu")};
+menu.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+$("#links").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+const navA=[...document.querySelectorAll("#links a")];
+const ioN=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navA.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+e.target.id)))},{rootMargin:"-45% 0px -50% 0px"});
+navA.forEach(a=>{const t=document.querySelector(a.hash);if(t)ioN.observe(t)});
+const dlg=$("#signin");
+for(const a of document.querySelectorAll('a[href="#signin"]'))a.addEventListener("click",e=>{e.preventDefault();setMenu(false);$("#si-msg").textContent="";dlg.showModal()});
+$("#si-close").addEventListener("click",()=>dlg.close());
+/* form validation */
+const EMAIL=/^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i;
+const fieldErr=(el,msg)=>{el.setAttribute("aria-invalid",msg?"true":"false");const e=$("#"+el.id+"-e");if(e)e.textContent=msg||"";return !msg};
+const check=el=>{const v=el.type==="checkbox"?el.checked:el.value.trim();
+if(el.type==="checkbox")return fieldErr(el,v?"":"Please agree to continue.");
+if(el.required&&!v)return fieldErr(el,"This field is required.");
+if(el.type==="email"&&!EMAIL.test(v))return fieldErr(el,"Enter an email like name@business.com.");
+if(el.minLength>0&&v.length<el.minLength)return fieldErr(el,`Use at least ${el.minLength} characters.`);
+if(/[<>]/.test(v))return fieldErr(el,"Please remove < and > characters.");
+return fieldErr(el,"")};
+const validate=f=>{let ok=true,first=null;for(const el of f.querySelectorAll("input[required]")){if(!check(el)){ok=false;first=first||el}}if(first)first.focus();return ok};
+for(const f of document.querySelectorAll(".si"))f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")check(e.target)});
+for(const f of document.querySelectorAll(".si"))f.addEventListener("focusout",e=>{if(e.target.matches("input[required]")&&e.target.value)check(e.target)});
+$("#siform").addEventListener("submit",e=>{e.preventDefault();if(!validate(e.target))return;$("#si-msg").textContent="Accounts open at launch. Use Get started to reserve yours."});
+
+/* get started form, with spam protection: honeypot, minimum fill time, rate limit, optional Turnstile */
+const sd=$("#start"),sf=$("#stform"),cfg=()=>window.HELM_CONFIG||{};let openedAt=0,tsLoaded=false;
+const openStart=plan=>{setMenu(false);sf.reset();for(const el of sf.querySelectorAll("[aria-invalid]"))fieldErr(el,"");$("#st-msg").textContent="";sf.hidden=false;
+const old=sd.querySelector(".ok-box");if(old)old.remove();if(plan)$("#st-plan").value=plan;openedAt=Date.now();
+if(cfg().turnstileSiteKey&&!tsLoaded){tsLoaded=true;$("#st-ts").innerHTML=`<div class="cf-turnstile" data-sitekey="${esc(cfg().turnstileSiteKey)}"></div>`;const sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js";sc.async=true;document.head.append(sc)}
+sd.showModal();$("#st-name").focus();window.helmTrack?.("start_open",{plan:plan||"none"})};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-start]");if(!a)return;e.preventDefault();openStart(a.dataset.start)});
+$("#st-close").addEventListener("click",()=>sd.close());
+const tries=()=>{const now=Date.now(),t=store.get("helm-tries",[]).filter(x=>now-x<600000);return t};
+const done=(name,email,sent)=>{sf.hidden=true;const d=document.createElement("div");d.className="si";d.innerHTML=`<h3>Thanks, ${esc(name)}.</h3><div class="ok-box">${sent?`We've got your details. We'll email <b>${esc(email)}</b> to book your guided setup.`:`This form isn't connected to a signup service yet, so nothing was sent. Your details were checked and are ready to go once it is.`}</div><div class="qnav"><span></span><button class="btn ink" type="button">Close</button></div>`;d.querySelector("button").addEventListener("click",()=>sd.close());sd.append(d)};
+sf.addEventListener("submit",async e=>{e.preventDefault();const msg=$("#st-msg");msg.textContent="";
+if(!validate(sf))return;
+const data=Object.fromEntries(new FormData(sf));
+if(data.company_website){done(data.name,data.email,true);return}
+if(Date.now()-openedAt<2500){msg.textContent="That was quick. Please check your details, then send again.";openedAt=0;return}
+const t=tries();if(t.length>=3){msg.textContent="Too many attempts. Please wait a few minutes and try again.";return}
+const token=cfg().turnstileSiteKey?(sf.querySelector('[name="cf-turnstile-response"]')?.value||""):"";
+if(cfg().turnstileSiteKey&&!token){msg.textContent="Please complete the security check.";return}
+store.set("helm-tries",[...t,Date.now()]);
+const body={name:data.name.trim(),email:data.email.trim(),business:data.business.trim(),plan:data.plan,source:"website"};if(token)body["cf-turnstile-response"]=token;
+if(!cfg().formEndpoint){done(body.name,body.email,false);return}
+const btn=$("#st-send");btn.disabled=true;btn.textContent="Sending";
+try{const r=await fetch(cfg().formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);window.helmTrack?.("sign_up",{plan:body.plan});done(body.name,body.email,true)}
+catch(err){msg.textContent="We couldn't send that just now. Please try again, or email hello@usehelm.ai."}
+finally{btn.disabled=false;btn.textContent="Get started"}});
+
+/* connected apps */
+const APPS=[
+{id:"ig",name:"Instagram",short:"Instagram",use:"Posts, stories, comments and DMs",def:"act",now:"Scheduling Saturday's Instagram post"},
+{id:"fb",name:"Facebook",short:"Facebook",use:"Page posts and messages",def:"off",now:"Answering a Facebook page message"},
+{id:"gbp",name:"Google Business Profile",short:"Google",use:"Reviews, updates and photos",def:"act",now:"Replying to a new 5-star review"},
+{id:"gm",name:"Gmail",short:"Gmail",use:"Customer emails and follow-ups",def:"read",now:"Sorting emails that need a reply"},
+{id:"cal",name:"Google Calendar",short:"Calendar",use:"Bookings and team schedules",def:"act",now:"Filling a 1 PM gap from the waitlist"},
+{id:"st",name:"Stripe",short:"Stripe",use:"Payments, refunds and payouts",def:"read",now:"Checking today's payouts"},
+{id:"qb",name:"QuickBooks",short:"QuickBooks",use:"Invoices, expenses and profit",def:"read",now:"Matching expenses to receipts"},
+{id:"ph",name:"Business phone line",short:"Phone",use:"Calls, voicemail and texts",def:"off",now:"Answering a call about a move-out clean"}];
+const A=Object.fromEntries(APPS.map(a=>[a.id,a]));
+let acc=Object.assign(Object.fromEntries(APPS.map(a=>[a.id,a.def])),store.get("helm-apps",{}));
+const on=id=>acc[id]==="read"||acc[id]==="act",can=id=>acc[id]==="act";
+const names=ids=>{const n=ids.map(i=>A[i].name);return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" or "+n.at(-1)};
+const renderApps=()=>{$("#apps").innerHTML=APPS.map(a=>`<div class="app"><div><b>${a.name}</b><small>${a.use}</small></div><div class="seg" role="group" aria-label="Helm access to ${a.name}">${["off","read","act"].map(l=>`<button type="button" data-app="${a.id}" data-l="${l}" aria-pressed="${acc[a.id]===l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join("")}</div></div>`).join("");
+$("#count").textContent=APPS.filter(a=>on(a.id)).length+" of "+APPS.length+" connected"};
+const setAcc=(id,l)=>{acc[id]=l;store.set("helm-apps",acc);renderApps();drawHero()};
+$("#apps").addEventListener("click",e=>{const b=e.target.closest("button[data-app]");if(b)setAcc(b.dataset.app,b.dataset.l)});
+
+/* hero console */
+const hs=$("#hfig svg");let geo=[],cur=-1,anim=0;
+const drawHero=()=>{const W=hs.clientWidth,H=hs.clientHeight;if(!W||!H)return;const sm=W<560,nw=sm?86:138,nh=sm?32:40,cx=W/2,cy=H/2,R=Math.min(H*.15,W*.13,64),rx=W/2-nw/2-6,ry=H/2-nh/2-6;
+geo=APPS.map((a,i)=>{const t=(-90+22.5+i*45)*Math.PI/180;return{a,x:cx+rx*Math.cos(t),y:cy+ry*Math.sin(t),deg:Math.atan2(ry*Math.sin(t),rx*Math.cos(t))*180/Math.PI}});
+let o=`<ellipse class="orbit" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+for(const g of geo)o+=`<line class="spoke${on(g.a.id)?"":" off"}" x1="${cx}" y1="${cy}" x2="${g.x}" y2="${g.y}"/>`;
+for(let k=0;k<72;k++){const t=k*5*Math.PI/180,r1=R+10,r2=R+(k%6?16:22);o+=`<line class="tick" x1="${(cx+r1*Math.cos(t)).toFixed(1)}" y1="${(cy+r1*Math.sin(t)).toFixed(1)}" x2="${(cx+r2*Math.cos(t)).toFixed(1)}" y2="${(cy+r2*Math.sin(t)).toFixed(1)}"/>`}
+o+=`<circle class="core" cx="${cx}" cy="${cy}" r="${R}"/><text class="core-t" x="${cx}" y="${cy+7}" text-anchor="middle">Helm</text>`;
+o+=`<path id="ptr" class="ptr" d="M${cx+R+24} ${cy-10}L${cx+R+44} ${cy}L${cx+R+24} ${cy+10}z" style="transform-origin:${cx}px ${cy}px;transform:rotate(${cur>=0?geo[cur].deg:-67.5}deg)"/>`;
+for(const g of geo){const off=!on(g.a.id);o+=`<g class="nd${off?" off":""}"><rect x="${g.x-nw/2}" y="${g.y-nh/2}" width="${nw}" height="${nh}" rx="10"/><text x="${g.x+(can(g.a.id)?6:0)}" y="${g.y+5}" text-anchor="middle" style="font-size:${sm?13:14}px">${esc(sm?g.a.short:g.a.name.replace("Business phone line","Phone line").replace("Google Business Profile","Google Business"))}</text>${can(g.a.id)?`<circle class="act" cx="${g.x-nw/2+12}" cy="${g.y}" r="${sm?4:5}"/>`:""}</g>`}
+o+=`<circle id="tok" class="tok" r="6" cx="${cx}" cy="${cy}" opacity="0"/>`;
+hs.innerHTML=o;hs.dataset.c=cx+","+cy+","+R};
+const roH=new ResizeObserver(drawHero);roH.observe(hs);
+const step=()=>{const live=geo.map((g,i)=>i).filter(i=>on(geo[i].a.id));if(!live.length){$("#now").textContent="Waiting for you to connect an app";return}
+const nx=live[(live.indexOf(cur)+1)%live.length]??live[0];cur=nx;const g=geo[nx],[cx,cy,R]=hs.dataset.c.split(",").map(Number);
+const p=$("#ptr");if(p)p.style.transform=`rotate(${g.deg}deg)`;$("#now").textContent=g.a.now;
+if(reduce)return;const t=$("#tok");if(!t)return;const t0=performance.now();cancelAnimationFrame(anim);
+const fr=n=>{let k=Math.min(1,(n-t0-500)/1100);if(k<0){anim=requestAnimationFrame(fr);return}const e=k<.5?2*k*k:1-(-2*k+2)**2/2,d=Math.hypot(g.x-cx,g.y-cy),sx=cx+(g.x-cx)*R/d,sy=cy+(g.y-cy)*R/d,ex=g.x-(g.x-cx)*26/d,ey=g.y-(g.y-cy)*26/d;t.setAttribute("opacity",k<1?1:0);t.setAttribute("cx",sx+(ex-sx)*e);t.setAttribute("cy",sy+(ey-sy)*e);if(k<1)anim=requestAnimationFrame(fr)};anim=requestAnimationFrame(fr)};
+requestAnimationFrame(()=>{drawHero();step()});
+if(!reduce)setInterval(step,3200);
+
+/* chat */
+const B={
+short:{re:/shorter/,need:["ig","fb"],act:"ig",r:()=>({t:"Shorter version:",card:`<div class="dr"><small>Saturday at 9:00 AM</small>Holiday guests? Book a deep clean by Dec 20, oven included free.</div><div class="acts"><button class="btn ink sm" data-do="post">Approve and schedule</button></div>`})},
+profit:{re:/profit|margin|which service|best service/,need:["qb"],r:()=>({t:"Home cleaning made the most profit in November, <b>$12,988</b>. Deep cleaning earns the best margin, 41%. Office cleaning earns least, mostly because of travel time.",card:`<table class="mini"><thead><tr><th>Service</th><th>Revenue</th><th>Margin</th><th>Profit</th></tr></thead><tbody><tr><td>Home cleaning</td><td>$38,200</td><td>34%</td><td>$12,988</td></tr><tr><td>Deep cleaning</td><td>$19,640</td><td>41%</td><td>$8,052</td></tr><tr><td>Move-out</td><td>$9,800</td><td>22%</td><td>$2,156</td></tr><tr><td>Office</td><td>$4,200</td><td>12%</td><td>$504</td></tr></tbody></table>`})},
+rev:{re:/revenue|sales|make|made|earn|income|takings|money in/,need:["st","qb"],r:h=>({t:"November revenue was <b>$71,840</b>, up 9% on October ($65,910)."+(h.includes("st")?" That came from 412 payments. 3 card payments ($540) failed and Stripe is retrying them.":"")+" Deep cleans grew fastest, from 58 to 81 bookings."})},
+post:{re:/post|instagram|social|caption|facebook/,need:["ig","fb"],act:"ig",r:h=>({t:"Here's a draft for the weekend, in your usual voice:",card:`<div class="dr"><small>${h.map(i=>A[i].name).join(" and ")}, Saturday at 9:00 AM</small>Guests coming for the holidays? Book a deep clean before December 20 and we'll do the oven for free. 12 slots left this month. Link in bio.</div><div class="acts"><button class="btn ink sm" data-do="post">Approve and schedule</button><button class="btn ghost sm" data-ask="Write the post shorter">Make it shorter</button></div>`})},
+inv:{re:/invoice|owe|overdue|unpaid|paid us/,need:["qb"],act:"qb",r:()=>({t:"4 invoices are overdue, <b>$2,310</b> in total:",card:`<table class="mini"><tbody><tr><td>Harbor Dental, office clean</td><td>$1,150</td><td>21 days</td></tr><tr><td>Linden Apartments</td><td>$560</td><td>9 days</td></tr><tr><td>J. Patel</td><td>$420</td><td>14 days</td></tr><tr><td>R. Okafor</td><td>$180</td><td>6 days</td></tr></tbody></table><div class="acts"><button class="btn ink sm" data-do="inv">Send polite reminders</button></div>`})},
+cal:{re:/tomorrow|calendar|schedule|booking|appointment|today/,need:["cal"],act:"cal",r:()=>({t:"Tomorrow has 7 jobs across 2 teams, starting at 8:00 AM. Team B has a gap from 1:00 to 3:00 PM.",card:`<ul><li>8:00 AM, Team A: deep clean, 14 Birch Lane</li><li>9:30 AM, Team B: home clean, Linden Apartments 4C</li><li>11:00 AM, Team A: move-out, 220 Pier Road</li></ul><div class="acts"><button class="btn ink sm" data-do="cal">Offer the gap to the waitlist</button></div>`})},
+calls:{re:/call|phone|missed|voicemail/,need:["ph"],r:()=>({t:"This week 46 calls came in. 44 were answered and 2 came after hours, and both got a text back within a minute. 9 callers booked a clean."})},
+rev2:{re:/review|rating|stars/,need:["gbp"],act:"gbp",r:()=>({t:"You're at <b>4.8 stars</b> from 212 Google reviews. 3 new this week, one 3-star about a team arriving late. I drafted a reply:",card:`<div class="dr"><small>Reply to Dana K., 3 stars</small>Thanks for telling us, Dana, and sorry we were 40 minutes late. That's not our standard. We've moved your next clean to our first slot of the day, at no charge.</div><div class="acts"><button class="btn ink sm" data-do="rev">Post reply</button></div>`})},
+leads:{re:/lead|customers come|channel|where.*from|new customer/,need:["gbp","ig","fb","ph"],r:h=>{const L={gbp:64,ig:41,fb:18,ph:23},rows=h.map(i=>[A[i].name,L[i]]).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((t,r)=>t+r[1],0);return{t:`In the last 30 days you got <b>${tot} leads</b> from your connected channels. ${rows[0][0]} brings the most.`,card:`<ul>${rows.map(r=>`<li>${r[0]}: ${r[1]}</li>`).join("")}</ul>`}}},
+mail:{re:/email|inbox|gmail|reply to|messages/,need:["gm"],act:"gm",r:()=>({t:"5 emails need a reply. The most important is a quote request from Linden Apartments for weekly hallway cleaning. I drafted an answer:",card:`<div class="dr"><small>To: Linden Apartments</small>Thanks for asking. Weekly hallway cleaning for 3 floors is $340 a visit, or $1,240 a month on a 6-month plan. We can start the week of December 14.</div><div class="acts"><button class="btn ink sm" data-do="mail">Send reply</button></div>`})},
+cash:{re:/cash|bank|runway|afford|flow/,need:["st","qb"],r:()=>({t:"You have <b>$24,600</b> in the bank, about 2.4 months of expenses. Watch December 15: payroll ($9,800) and insurance ($1,400) go out the same day. Cash stays above $12,000 the whole month."})},
+help:{re:/help|what can you|connected|access|apps/,need:[],r:()=>{const c=APPS.filter(a=>on(a.id));return{t:c.length?`I can see ${c.length} apps right now:`:"No apps are connected yet. Connect one on the left and I'll start.",card:c.length?`<ul>${c.map(a=>`<li>${a.name}: ${a.use.toLowerCase()}${can(a.id)?", and I may act":", read only"}</li>`).join("")}</ul>`:""}}}};
+const DONE={post:["ig","Scheduled for Saturday at 9:00 AM. I'll tell you how it does on Monday."],inv:["qb","Sent 4 reminders with a payment link. I'll let you know as each one is paid."],cal:["cal","Offered the 1:00 PM slot to 3 people on the waitlist. The first to confirm gets it."],rev:["gbp","Reply posted on Google."],mail:["gm","Sent from your Gmail. I'll add the quote to QuickBooks if they accept."]};
+const CHIPS=["How much did we make last month?","Which service made the most profit?","Draft an Instagram post for the weekend","Who owes us money?","What's on tomorrow?","How many calls did we miss?","Any new reviews?","Where do our leads come from?"];
+const msgs=$("#msgs");
+const add=(who,html,src)=>{const d=document.createElement("div");d.className="msg "+who;const b=document.createElement("div");b.className="bub";if(who==="me")b.textContent=html;else b.innerHTML=html;d.append(b);if(src){const s=document.createElement("div");s.className="src";s.textContent=src;d.append(s)}msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const reply=q=>{const s=q.toLowerCase(),it=Object.values(B).find(x=>x.re.test(s));
+if(!it)return add("bot","I can't answer that from the example data. Try asking about sales, profit, leads, invoices, reviews, calls, email, cash or tomorrow's jobs.");
+const h=it.need.filter(on);
+if(it.need.length&&!h.length)return add("bot",`To answer that I need access to ${names(it.need)}.<div class="acts">${it.need.slice(0,2).map(i=>`<button class="btn ink sm" data-con="${i}" data-q="${esc(q)}">Connect ${A[i].name}</button>`).join("")}</div>`);
+const r=it.r(h);add("bot",r.t+(r.card||""),h.length?"From "+h.map(i=>A[i].name).join(", "):"")};
+const ask=q=>{q=q.trim();if(!q)return;window.helmTrack?.("chat_question",{chars:q.length});add("me",q);const t=add("bot typing","<i></i><i></i><i></i>");setTimeout(()=>{t.remove();reply(q)},reduce?150:650)};
+msgs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.con){setAcc(b.dataset.con,"read");b.closest(".acts").remove();add("bot",`Connected ${A[b.dataset.con].name} with read access.`);reply(b.dataset.q)}
+else if(b.dataset.ask)ask(b.dataset.ask);
+else if(b.dataset.do){const[app,txt]=DONE[b.dataset.do];if(!can(app)){add("bot",`I only have read access to ${A[app].name}. Give me permission to act there?<div class="acts"><button class="btn ink sm" data-grant="${app}" data-again="${b.dataset.do}">Allow Helm to act in ${A[app].name}</button></div>`);return}
+b.closest(".acts").querySelectorAll("button").forEach(x=>x.disabled=true);b.textContent="Done";add("bot",txt)}
+else if(b.dataset.grant){setAcc(b.dataset.grant,"act");b.disabled=true;add("bot",DONE[b.dataset.again][1])}});
+$("#chips").innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join("");
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+$("#composer").addEventListener("submit",e=>{e.preventDefault();const i=$("#q");ask(i.value);i.value=""});
+const startChat=()=>{msgs.innerHTML="";add("bot",`Hi, I'm Helm. I can see ${APPS.filter(a=>on(a.id)).length} of your apps. Ask me about sales, leads, invoices or your calendar, or ask me to draft a post.`);add("me","How much did we make last month?");reply("How much did we make last month?")};
+$("#reset").addEventListener("click",startChat);
+renderApps();startChat();
+
+/* revenue chart */
+const REV=[12.1,12.8,12.4,13.6,14.2,13.9,15.1,15.8,16.4,16.1,17.2,18.42];
+const rev=$("#rev svg");
+const drawRev=()=>{const W=rev.clientWidth,H=rev.clientHeight,m={l:8,r:56,t:20,b:28},lo=10,hi=20;const x=i=>m.l+i*(W-m.l-m.r)/(REV.length-1),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+const line=REV.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""),n=REV.length-1;
+let g="";for(const v of[12,16,20])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${W-m.r+8}" y="${y(v)+4}">$${v}k</text>`;
+rev.innerHTML=`${g}<path d="${line}L${x(n)} ${H-m.b}L${x(0)} ${H-m.b}z" style="fill:var(--plane)"/><path d="${line}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(n)}" cy="${y(REV[n])}" r="6" fill="#ffe600" stroke="#111" stroke-width="2"/><text x="${m.l}" y="${H-6}">12 weeks ago</text><text x="${x(n)}" y="${H-6}" text-anchor="end">This week</text>`};
+const roR=new ResizeObserver(drawRev);roR.observe(rev);
+
+/* assessment */
+const AREAS=["Marketing","Customers & sales","Finances","Operations & data"];
+const Q=[
+["How often does your business post on social media?",["Rarely or never","A few times a month","About once a week","Several times a week, on a plan"],"Post on a schedule","Three planned posts a week beat ten random ones. Pick your best two channels and stick to a calendar.","Helm writes and schedules your posts"],
+["Do you know which marketing channel brings you the most customers?",["No idea","I have a hunch","Rough numbers","Yes, tracked for every channel"],"Track where customers come from","Ask every new customer how they found you, and tag every lead with its source so you can spend where it works.","Helm tags every lead by channel"],
+["How complete is your Google Business Profile?",["I don't have one","It exists but is out of date","Complete and accurate","Complete, with weekly posts and photos"],"Fix your Google Business Profile","It's often the first thing local customers see. Complete every field, add photos and post updates weekly.","Helm keeps your profile updated"],
+["How do you stay in touch with past customers?",["We don't","Now and then","A regular newsletter","Automated emails or texts at the right times"],"Follow up with past customers","Past customers are your cheapest sales. A monthly email and a check-in after each job bring them back.","Helm sends follow-ups automatically"],
+["How do you get online reviews?",["We don't ask","We ask sometimes","We ask every customer","Automatic requests, and we reply to every review"],"Ask every customer for a review","Send a short review link after every sale and reply to every review, good or bad, within two days.","Helm requests reviews and drafts replies"],
+["How fast do you reply to a new inquiry?",["More than a day","Same day","Within an hour","Within minutes, any time"],"Reply to leads faster","Leads that wait a day often buy elsewhere. Aim to answer within an hour, and use auto-replies after hours.","Helm replies to new leads in minutes"],
+["What happens to calls you can't answer?",["They're lost","Voicemail, returned later","Staff call back the same day","Every call is answered or handled"],"Stop losing missed calls","Every missed call can be a lost sale. Make sure calls are answered or returned within minutes.","The Helm AI receptionist answers 24/7"],
+["Do you know what it costs to win a new customer?",["No","A rough guess","Worked out once a year","Tracked monthly, by channel"],"Know your cost per customer","Divide what you spend on marketing by the new customers it brings, every month, for each channel.","Helm calculates it for you"],
+["How many of your customers buy from you again?",["I don't know","Fewer than 1 in 5","1 in 5 to 2 in 5","More than 2 in 5, and we track it"],"Bring customers back","Track repeat purchases and give past customers a reason to return: reminders, loyalty offers, new services.","Helm runs win-back campaigns"],
+["Can customers see your prices and buy or book online?",["No","Only prices on request","Prices are listed","Clear packages, with online booking or checkout"],"Make it easy to buy","Show clear prices or packages and let customers book or pay online without needing to call.","Helm flags where customers drop off"],
+["How do you track income and expenses?",["I don't really","A spreadsheet, now and then","Accounting software, updated monthly","Accounting software, reconciled weekly"],"Track money every week","Use accounting software and reconcile it weekly, so you never find a problem months too late.","Helm tracks income and expenses for you"],
+["Do you know your profit margin?",["No","Roughly","Yes, once a year","Yes, monthly, for each product or service"],"Know your profit margin","Work out profit for each service or product monthly. Some of what sells most may earn you the least.","Helm shows profit by service"],
+["How many months of expenses could you cover from cash savings?",["Less than 1","1 to 2","3 to 5","6 or more"],"Build a cash cushion","Aim for three months of expenses in reserve. Move a fixed percentage of every payment into savings.","Helm warns you about cash-flow dips"],
+["Do you know what you earn back from ads?",["I don't run ads, or don't know","I guess","I check now and then","Tracked for every campaign"],"Measure return on ads","For each campaign, compare money spent with sales it brought. Stop what loses money, and spend more on what works.","Helm tracks return on every ad"],
+["How do you plan the next 12 months?",["No plan","Targets in my head","A written yearly budget","A budget with a forecast reviewed every month"],"Write a 12-month plan","Set a simple budget with monthly revenue targets, and compare actual results to it each month.","Helm builds your forecast"],
+["How many hours a week do you spend on marketing yourself?",["More than 10","5 to 10","2 to 5","Under 2, it's handled"],"Take marketing off your plate","Your time is worth more running the business. Hand off routine posting, emails and follow-ups.","Helm does it for you"],
+["Is there one place where you can see your key numbers?",["No","Spread across different apps","A spreadsheet I update by hand","A live dashboard"],"Put your numbers in one place","Pick five numbers that matter, such as revenue, leads, cash, profit and reviews, and see them together.","The Helm dashboard is live"],
+["How often do you review your numbers?",["Never","Only when something goes wrong","Monthly","Weekly"],"Review numbers weekly","Set 20 minutes every Monday to look at last week's numbers. Small problems are cheap to fix early.","Helm sends a Monday report"],
+["How much of your routine admin is automated, such as reminders, invoices and scheduling?",["None","A little","Most of it","Nearly all of it"],"Automate routine work","Start with appointment reminders and invoice follow-ups. They save hours and reduce no-shows.","Helm automates reminders and follow-ups"],
+["Do you set measurable goals for the business?",["No","Vague goals","Yearly targets","Quarterly targets that we track"],"Set measurable goals","Set two or three numbers to hit each quarter, such as new customers or monthly revenue, and track them.","Helm tracks progress toward your goals"]
+];
+const PLANS=[
+{id:"core",name:"Core",mo:100,tag:"Start here",for:"The full AI marketing agent, the chat and your live dashboard.",inc:"",feat:["Connect up to 5 apps","Marketing on up to 3 social channels","Up to 20 posts a month, written and scheduled","Email newsletters and customer follow-ups","Google Business Profile and review management","Live dashboard for sales, leads and traffic","Income and expense tracking with a monthly report"]},
+{id:"voice",name:"Core + Voice",mo:250,tag:"For businesses that take calls",for:"Everything in Core, plus an AI receptionist for your callers.",inc:"Everything in Core",feat:["Connect up to 10 apps","AI receptionist answers calls 24/7","Books appointments into your calendar","Answers common questions and takes messages","Text summary of every call","500 call minutes a month"]},
+{id:"complete",name:"Complete",mo:450,tag:"Everything included",for:"The advanced version with every feature, for growing businesses.",inc:"Everything in Core + Voice",feat:["Unlimited connected apps","Unlimited social channels and posts","Google and Meta ads managed and optimized","Profit by product or service","Cash-flow forecast and alerts","Up to 3 locations, 1,500 call minutes a month","Priority support"]}
+];
+let st={i:0,a:Array(20).fill(null),done:false};
+{const s=store.get("helm-health",null);if(s&&Array.isArray(s.a)&&s.a.length===20)st=s}
+const save=()=>store.set("helm-health",st);
+const areaScore=k=>{let t=0;for(let j=k*5;j<k*5+5;j++)t+=st.a[j]??0;return Math.round(t/15*100)};
+const total=()=>Math.round(st.a.reduce((t,v)=>t+(v??0),0)/60*100);
+const band=s=>s>=85?["Thriving","Your business is in great shape. Keep the habits that got you here and look for the next level of growth."]:s>=65?["Healthy, with gaps","The basics are working, but a few weak spots are costing you customers and money."]:s>=40?["Holding on, but leaking growth","You're getting by, but missed follow-ups and unclear numbers are holding you back."]:["Needs attention now","Several key areas need work. The good news: the fixes below are simple and have a big effect."];
+const renderAreas=()=>{const c=Math.floor(st.i/5);$("#areas").innerHTML=AREAS.map((n,k)=>{const ans=st.a.slice(k*5,k*5+5).filter(v=>v!==null).length;return `<div class="area${!st.done&&k===c?" on":""}">${esc(n)}<span>${st.done?areaScore(k)+"/100":ans+" of 5"}</span></div>`}).join("")};
+const renderQ=()=>{const i=st.i,q=Q[i],k=Math.floor(i/5),ans=st.a.filter(v=>v!==null).length;
+$("#qcard").innerHTML=`<div class="qmeta"><span>Question ${i+1} of 20</span><span>${esc(AREAS[k])}</span></div><div class="bar" aria-hidden="true"><i style="width:${ans/20*100}%"></i></div>
+<fieldset><legend>${q[0]}</legend><div class="opts">${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q" id="q${i}-${j}" value="${j}"${st.a[i]===j?" checked":""}><span class="rad"></span>${o}</label>`).join("")}</div></fieldset>
+<p class="hint" id="hint"></p><div class="qnav"><button class="btn ghost" type="button" id="back"${i===0?" disabled":""}>Back</button><button class="btn ink" type="button" id="next">${i===19?"See my results":"Next question"}</button></div>`;
+for(const r of document.querySelectorAll('#qcard input'))r.addEventListener("change",()=>{st.a[i]=+r.value;save();renderAreas();$("#hint").textContent="";$("#qcard .bar i").style.width=st.a.filter(v=>v!==null).length/20*100+"%"});
+$("#back").addEventListener("click",()=>{st.i--;save();render();focusQ()});
+$("#next").addEventListener("click",()=>{if(st.a[i]===null){$("#hint").textContent="Choose the answer closest to your business to continue.";return}if(i===19){const miss=st.a.findIndex(v=>v===null);if(miss>=0){st.i=miss;render();focusQ();return}st.done=true;window.helmTrack?.("health_check_complete",{score:total()})}else st.i++;save();render();focusQ()})};
+const focusQ=()=>{const el=$("#qcard input:checked")||$("#qcard input")||$("#res-title");if(el)el.focus({preventScroll:true});$("#qcard").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})};
+const recPlan=()=>{const s=total();if(s<45||areaScore(2)<40)return PLANS[2];if((st.a[5]??0)+(st.a[6]??0)<=3)return PLANS[1];return PLANS[0]};
+const renderRes=()=>{const s=total(),[t,d]=band(s),c=2*Math.PI*60,low=Q.map((q,i)=>[i,st.a[i]]).filter(x=>x[1]<=1).sort((a,b)=>a[1]-b[1]).slice(0,5),p=recPlan();
+$("#qcard").innerHTML=`<div class="res-top"><svg class="dial" viewBox="0 0 148 148" role="img" aria-label="Health score ${s} out of 100"><circle cx="74" cy="74" r="60" fill="none" style="stroke:var(--plane)" stroke-width="12"/><circle cx="74" cy="74" r="60" fill="none" style="stroke:var(--ink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(s/100*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 74 74)"/><text x="74" y="82" text-anchor="middle" font-size="40" font-weight="700" style="fill:var(--ink)">${s}</text><text x="74" y="104" text-anchor="middle" font-size="13" style="fill:var(--mute)">out of 100</text></svg>
+<div><h3 tabindex="-1" id="res-title">${t}</h3><p>${d}</p></div></div>
+<div class="rows">${AREAS.map((n,k)=>{const v=areaScore(k);return `<div class="row${v<50?" low":""}"><span>${esc(n)}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`}).join("")}</div>
+${low.length?`<h3 style="margin-top:32px">Fix these first</h3><ul class="fixes">${low.map(([i])=>`<li><strong>${Q[i][2]}</strong><p>${Q[i][3]}</p><small>${Q[i][4]}</small></li>`).join("")}</ul>`:`<p style="margin-top:24px;color:var(--mute)">No weak spots. Every answer scored well.</p>`}
+<div class="rec"><p><strong>Recommended plan: ${p.name}</strong><br>${p.for}</p><a class="btn" href="#pricing" data-start="${p.name}">Get started with ${p.name}</a></div>
+<div class="qnav"><button class="btn ghost" type="button" id="retake">Retake the assessment</button><button class="btn ink" type="button" id="copy">Copy my results</button></div><p class="hint" id="copied" role="status"></p>`;
+$("#retake").addEventListener("click",()=>{st={i:0,a:Array(20).fill(null),done:false};save();render();focusQ()});
+$("#copy").addEventListener("click",async()=>{const txt=`Helm business health score: ${s}/100 (${t})\n`+AREAS.map((n,k)=>`${n}: ${areaScore(k)}/100`).join("\n")+(low.length?"\n\nFix first:\n"+low.map(([i])=>"- "+Q[i][2]+": "+Q[i][3]).join("\n"):"")+`\n\nRecommended plan: ${p.name}`;
+try{await navigator.clipboard.writeText(txt);$("#copied").textContent="Results copied. Paste them into an email or a note."}catch(e){$("#copied").textContent="Copying isn't allowed here. Select and copy the results above instead."}})};
+const render=()=>{renderAreas();st.done?renderRes():renderQ()};
+render();
+
+/* pricing */
+let yearly=false;
+const renderPlans=()=>{$("#plans").innerHTML=PLANS.map(p=>{const per=yearly?Math.round(p.mo*10/12):p.mo;return `<article class="plan${p.id==="complete"?" top":""}"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p class="for">${esc(p.for)}</p>
+<div class="price"><strong>$${per}</strong><span>/ month</span></div><p class="bill">${yearly?"$"+(p.mo*10).toLocaleString("en-US")+" billed yearly":"Billed monthly"}</p>
+<ul>${p.inc?`<li class="inc">${chk}${esc(p.inc)}</li>`:""}${p.feat.map(f=>`<li>${chk}${esc(f)}</li>`).join("")}</ul>
+<a class="btn ${p.id==="complete"?"y":"ink"}" href="#pricing" data-start="${esc(p.name)}">Get started with ${esc(p.name)}</a></article>`}).join("")};
+const setBill=y=>{yearly=y;$("#b-mo").setAttribute("aria-pressed",String(!y));$("#b-yr").setAttribute("aria-pressed",String(y));renderPlans()};
+$("#b-mo").addEventListener("click",()=>setBill(false));$("#b-yr").addEventListener("click",()=>setBill(true));
+renderPlans();
+}
+</script>
+</body>
+</html>

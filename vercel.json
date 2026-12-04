@@ -1,0 +1,12 @@
+{
+  "cleanUrls": false,
+  "redirects": [{"source": "/:path*", "has": [{"type": "host", "value": "www.usehelm.ai"}], "destination": "https://usehelm.ai/:path*", "permanent": true}],
+  "headers": [{"source": "/(.*)", "headers": [
+    {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
+    {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://plausible.io https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https:; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"},
+    {"key": "X-Content-Type-Options", "value": "nosniff"},
+    {"key": "X-Frame-Options", "value": "DENY"},
+    {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+    {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}
+  ]}]
+}
