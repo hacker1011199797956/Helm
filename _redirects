@@ -3,3 +3,4 @@ http://usehelm.ai/*      https://usehelm.ai/:splat 301!
 http://www.usehelm.ai/*  https://usehelm.ai/:splat 301!
 https://www.usehelm.ai/* https://usehelm.ai/:splat 301!
 /index.html              /                         301
+/app/*                   https://app.usehelm.ai    302!
