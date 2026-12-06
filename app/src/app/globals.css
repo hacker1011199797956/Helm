@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Same palette as usehelm.ai */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1a1a19);
+  --ink: light-dark(#111111, #f1f1ec);
+  --mute: light-dark(#55554f, #a9a9a1);
+  --soft: light-dark(#efefec, #222220);
+  --line: light-dark(#c2c2bc, #3c3c38);
+  --low: light-dark(#b8430d, #ff8a5c);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-low: var(--low);
+  --color-brand: #ffe600;
+  --color-brand-ink: #111111;
+  --font-sans: var(--font-hanken);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-brand-ink hover:brightness-95;
+}
+@utility btn-ghost {
+  @apply btn border border-line hover:bg-soft;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-ink;
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-bg p-5;
+}
