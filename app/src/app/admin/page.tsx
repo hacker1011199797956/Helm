@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-guard";
 import { AppHeader } from "@/components/AppHeader";
 import type { Client } from "@/lib/types";
+import { getPlan } from "@/lib/plans";
 
 export default async function AdminPage() {
   const { db } = await requireAdmin();
@@ -33,6 +34,7 @@ export default async function AdminPage() {
               <tr>
                 <th className="px-4 py-3">Business</th>
                 <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Plan</th>
                 <th className="px-4 py-3">Drafts</th>
                 <th className="px-4 py-3">Approved</th>
                 <th className="px-4 py-3">Last generated</th>
@@ -49,6 +51,10 @@ export default async function AdminPage() {
                       <div className="text-xs font-normal text-mute">{c.industry}</div>
                     </td>
                     <td className="px-4 py-3">{c.email}</td>
+                    <td className="px-4 py-3">
+                      {getPlan(c.plan)?.name ?? "None"}
+                      {c.subscription_status && <div className="text-xs text-mute">{c.subscription_status}</div>}
+                    </td>
                     <td className="px-4 py-3">{s?.draft ?? 0}</td>
                     <td className="px-4 py-3">{s?.approved ?? 0}</td>
                     <td className="px-4 py-3">{s?.last ? new Date(s.last).toLocaleDateString() : "never"}</td>
@@ -57,7 +63,7 @@ export default async function AdminPage() {
                 );
               })}
               {!clients?.length && (
-                <tr><td colSpan={6} className="px-4 py-10 text-center text-mute">No clients yet.</td></tr>
+                <tr><td colSpan={7} className="px-4 py-10 text-center text-mute">No clients yet.</td></tr>
               )}
             </tbody>
           </table>

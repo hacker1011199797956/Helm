@@ -1,8 +1,10 @@
-// PLACEHOLDER for future Stripe billing. See README.md in this folder.
-// Until billing exists, every client is allowed to generate content.
+// Who may generate content. Until Stripe is set up (no STRIPE_SECRET_KEY),
+// everyone can, so the app keeps working while you test.
 import "server-only";
+import { paymentsEnabled } from "@/lib/billing/stripe";
+import { ACTIVE_STATUSES } from "@/lib/plans";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function canGenerate(clientId: string): Promise<boolean> {
-  return true;
+export function canGenerate(subscriptionStatus: string | null): boolean {
+  if (!paymentsEnabled()) return true;
+  return !!subscriptionStatus && ACTIVE_STATUSES.includes(subscriptionStatus);
 }

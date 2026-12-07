@@ -3,7 +3,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const PROTECTED = ["/dashboard", "/onboarding", "/admin", "/settings", "/update-password"];
+const PROTECTED = ["/dashboard", "/onboarding", "/admin", "/settings", "/update-password", "/welcome", "/plans"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

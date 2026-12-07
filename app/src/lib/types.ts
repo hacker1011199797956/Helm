@@ -23,6 +23,9 @@ export type Client = {
   products_services: string;
   goals: string;
   example_posts: string | null;
+  plan: string | null;
+  subscription_status: string | null;
+  stripe_customer_id: string | null;
   created_at: string;
   updated_at: string;
 };

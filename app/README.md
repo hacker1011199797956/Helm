@@ -48,7 +48,8 @@ You only do this once. Allow about an hour. Do the steps in order.
 3. In the left menu click **SQL Editor**, then **New query**.
 4. Open the file `app/supabase/migrations/0001_init.sql` from this repo, copy **all** of it,
    paste it into the editor, and click **Run**. You should see "Success. No rows returned".
-   Then click **New query** again and do the same with `app/supabase/migrations/0002_grants.sql`.
+   Then click **New query** again and do the same with `app/supabase/migrations/0002_grants.sql`,
+   and then `app/supabase/migrations/0003_plans.sql`.
 5. Check it worked: left menu, **Table Editor**. You should see `clients`, `posts` and
    `generations`, each marked as RLS-enabled.
 6. Left menu, **Project Settings**, then **API Keys**. Keep this tab open. You'll copy three values:
@@ -146,6 +147,33 @@ Rough cost: one weekly pack (8 posts) costs a few cents. The app also stops each
 
 Add a "Log in" or "Get started" link on usehelm.ai pointing to `https://app.usehelm.ai`
 (and `https://app.usehelm.ai/login?mode=signup` for sign-up).
+
+---
+
+## Payments (Stripe)
+
+The sign-up flow is: **create account → business profile → "What we do" page → choose a plan → Stripe payment page → dashboard**.
+Plans and prices live in `src/lib/plans.ts` (Basic $100, AI Receptionist $250, Pro $450, all 50% off the first month).
+You don't create products in Stripe by hand: the app creates the prices and the "50% off first month" coupon automatically.
+
+Until you add the Stripe keys, payments are switched off and everyone can use the app for free.
+
+1. **Database:** run `app/supabase/migrations/0003_plans.sql` in the Supabase SQL Editor (adds the `plan` column).
+2. **Create a Stripe account** at stripe.com. Stay in **Test mode** (the switch at the top) while you try it out.
+3. **Secret key:** Stripe → **Developers → API keys** → copy the **Secret key** (`sk_test_...`).
+   In Vercel → Settings → Environment Variables, add `STRIPE_SECRET_KEY` with that value.
+4. **Webhook** (how Stripe tells the app someone paid): Stripe → **Developers → Webhooks → Add endpoint**.
+   - Endpoint URL: `https://YOUR-APP.vercel.app/api/stripe/webhook`
+   - Events: `checkout.session.completed`, `customer.subscription.created`,
+     `customer.subscription.updated`, `customer.subscription.deleted`
+   - Save, then click **Reveal** under "Signing secret" (`whsec_...`) and add it in Vercel as `STRIPE_WEBHOOK_SECRET`.
+5. **Billing page for clients:** Stripe → **Settings → Billing → Customer portal** → click **Save** (turn on
+   "switch plans" and "cancel" if you like). This powers the "Manage billing" button.
+6. **Redeploy** in Vercel (Deployments → ⋯ → Redeploy) so it picks up the new keys.
+7. **Test:** sign up a new account, pick a plan, and pay with Stripe's test card `4242 4242 4242 4242`,
+   any future date, any 3-digit code. You should land on the dashboard, and **Admin** shows the plan.
+8. **Go live:** switch Stripe to **Live mode**, complete Stripe's business verification, then repeat steps 3–6
+   with the live keys (`sk_live_...` and a new live webhook). Real cards are charged from then on.
 
 ---
 

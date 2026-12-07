@@ -36,6 +36,7 @@ export async function saveProfile(_prev: ProfileFormState, formData: FormData): 
   }
 
   const p = parsed.data;
+  const { data: existing } = await supabase.from("clients").select("id").maybeSingle();
   const { error } = await supabase.from("clients").upsert({
     id: user.id, // one login = one business; RLS checks this matches the logged-in user
     email: user.email,
@@ -50,5 +51,5 @@ export async function saveProfile(_prev: ProfileFormState, formData: FormData): 
     return { message: "We couldn't save your profile. Please try again." };
   }
 
-  redirect("/dashboard?welcome=1");
+  redirect(existing ? "/dashboard" : "/welcome");
 }

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { isAdmin, requireUser } from "@/lib/auth";
 import { AppHeader } from "@/components/AppHeader";
 import type { Client, Post } from "@/lib/types";
+import { canGenerate } from "@/lib/integrations/billing";
 import { Dashboard } from "./Dashboard";
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
@@ -15,13 +16,17 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     .limit(200)
     .returns<Post[]>();
 
-  const welcome = (await searchParams).welcome === "1";
+  const params = await searchParams;
+  const welcome = params.welcome === "1" || params.subscribed === "1";
+  const subscribed = params.subscribed === "1";
+  // Right after paying, Stripe's confirmation may arrive a few seconds after the client does.
+  const mayGenerate = subscribed || canGenerate(client.subscription_status);
 
   return (
     <>
       <AppHeader businessName={client.business_name} admin={isAdmin(user)} />
       <main className="mx-auto w-full max-w-5xl px-4 py-8">
-        <Dashboard initialPosts={posts ?? []} welcome={welcome} />
+        <Dashboard initialPosts={posts ?? []} welcome={welcome} mayGenerate={mayGenerate} />
       </main>
     </>
   );

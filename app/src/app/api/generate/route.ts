@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   // 1. Load this client's profile (RLS guarantees it's their own row).
   const { data: client } = await supabase.from("clients").select("*").maybeSingle<Client>();
   if (!client) return fail(400, "Please complete your business profile first.");
-  if (!(await canGenerate(client.id))) return fail(402, "Your plan doesn't include more content right now.");
+  if (!canGenerate(client.subscription_status)) return fail(402, "Please choose a plan to start creating content.");
 
   // 2. Daily limit, to protect the Claude bill.
   const limit = Number(process.env.GENERATE_DAILY_LIMIT ?? 60);

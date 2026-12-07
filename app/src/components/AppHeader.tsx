@@ -10,6 +10,7 @@ export function AppHeader({ businessName, admin }: { businessName?: string; admi
         <nav className="ml-auto flex items-center gap-1 text-sm">
           <Link href="/dashboard" className="rounded-lg px-3 py-1.5 hover:bg-soft">Posts</Link>
           <Link href="/onboarding" className="rounded-lg px-3 py-1.5 hover:bg-soft">Profile</Link>
+          <Link href="/plans" className="rounded-lg px-3 py-1.5 hover:bg-soft">Plan</Link>
           {admin && <Link href="/admin" className="rounded-lg px-3 py-1.5 hover:bg-soft">Admin</Link>}
           <form action="/auth/signout" method="post">
             <button className="rounded-lg px-3 py-1.5 text-mute hover:bg-soft">Log out</button>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { PLATFORMS, PLATFORM_LABELS, type Platform, type Post, type PostStatus } from "@/lib/types";
 import { PostCard } from "./PostCard";
 
@@ -17,7 +18,7 @@ async function callGenerate(body: object): Promise<Post[]> {
   return json.posts as Post[];
 }
 
-export function Dashboard({ initialPosts, welcome }: { initialPosts: Post[]; welcome: boolean }) {
+export function Dashboard({ initialPosts, welcome, mayGenerate }: { initialPosts: Post[]; welcome: boolean; mayGenerate: boolean }) {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [filter, setFilter] = useState<Filter>("draft");
   const [platforms, setPlatforms] = useState<Platform[]>([...PLATFORMS]);
@@ -63,6 +64,16 @@ export function Dashboard({ initialPosts, welcome }: { initialPosts: Post[]; wel
         </div>
       )}
 
+      {!mayGenerate && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-ink p-5">
+          <div>
+            <p className="font-bold">Choose a plan to start creating content</p>
+            <p className="text-sm text-mute">50% off your first month. Plans from $50 for the first month.</p>
+          </div>
+          <Link href="/plans" className="btn-primary">See plans</Link>
+        </div>
+      )}
+
       <section className="card space-y-4">
         <div>
           <h1 className="text-xl font-bold">Create new content</h1>
@@ -89,7 +100,7 @@ export function Dashboard({ initialPosts, welcome }: { initialPosts: Post[]; wel
             placeholder="e.g. New autumn menu launches Friday; we're closed Monday for a holiday" />
         </div>
         {error && <p className="text-sm text-low" role="alert">{error}</p>}
-        <button onClick={generate} disabled={generating || platforms.length === 0} className="btn-primary">
+        <button onClick={generate} disabled={generating || platforms.length === 0 || !mayGenerate} className="btn-primary">
           {generating ? "Writing your posts… (about a minute)" : "Generate posts"}
         </button>
       </section>

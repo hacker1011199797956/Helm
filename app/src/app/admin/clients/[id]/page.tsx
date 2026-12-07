@@ -16,6 +16,7 @@ export default async function AdminClientPage({ params }: PageProps<"/admin/clie
 
   const profile: [string, string | null][] = [
     ["Email", client.email],
+    ["Plan", client.plan ? `${client.plan} (${client.subscription_status})` : client.subscription_status],
     ["Industry", client.industry],
     ["Location", client.location],
     ["Website", client.website],
