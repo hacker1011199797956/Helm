@@ -48,6 +48,7 @@ You only do this once. Allow about an hour. Do the steps in order.
 3. In the left menu click **SQL Editor**, then **New query**.
 4. Open the file `app/supabase/migrations/0001_init.sql` from this repo, copy **all** of it,
    paste it into the editor, and click **Run**. You should see "Success. No rows returned".
+   Then click **New query** again and do the same with `app/supabase/migrations/0002_grants.sql`.
 5. Check it worked: left menu, **Table Editor**. You should see `clients`, `posts` and
    `generations`, each marked as RLS-enabled.
 6. Left menu, **Project Settings**, then **API Keys**. Keep this tab open. You'll copy three values:
